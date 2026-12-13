@@ -236,12 +236,14 @@
       svarText.className = '';
       svarText.textContent = d.regel;
       tala(d.regel);
-      // visa vilket förslag som fick flest röster
-      var max = -1, maxI = -1;
+      // mark the proposal that became the decision: the one with most votes, nothing when the
+      // votes are tied (the lot decides), and the one given by `beslut` when a vote cannot decide
+      var max = -1, maxI = -1, lika = false;
       d.forslag.forEach(function (_, j) {
         var n = d.roster.filter(function (r) { return r.val === j; }).length;
-        if (n > max) { max = n; maxI = j; }
+        if (n > max) { max = n; maxI = j; lika = false; } else if (n === max) lika = true;
       });
+      if (typeof d.beslut === 'number') maxI = d.beslut; else if (lika) maxI = -1;
       var vinn = forslagBox.querySelector('[data-i="' + maxI + '"]');
       if (vinn) vinn.classList.add('vinnare');
       knapp.hidden = false;

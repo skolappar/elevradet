@@ -160,6 +160,7 @@ window.ELEV = {
           { text: 'Emil stannar hemma – flest röstade så', ratt: false },
           { text: 'Emil får följa med – det går inte att rösta bort', ratt: true }
         ],
+        beslut: 0,
         regel: 'Alla barn har samma rättigheter och ingen får diskrimineras (barnkonventionen artikel 2). En klassröst kan inte stänga ute någon.'
       },
       {
@@ -180,6 +181,7 @@ window.ELEV = {
           { text: 'Ingen rast – flest röstade så', ratt: false },
           { text: 'Rasten är kvar – den bestämmer skolan om', ratt: true }
         ],
+        beslut: 1,
         regel: 'Barn har rätt till lek och fritid (barnkonventionen artikel 31). Rasten står i schemat och klassen kan inte rösta bort den.'
       },
       {
@@ -200,6 +202,7 @@ window.ELEV = {
           { text: 'Klassen får cykeln – flest röstade så', ratt: false },
           { text: 'Cykeln är Emils – en röst ändrar inte lagen', ratt: true }
         ],
+        beslut: 1,
         regel: 'Att ta någon annans sak är stöld och det är brottsligt (brottsbalken 8 kap. 1 §). En omröstning gör det inte tillåtet.'
       }
     ]

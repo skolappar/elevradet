@@ -53,6 +53,8 @@ for (const niva of ['1', '2', '3']) {
       const vinnande = d.forslag[t.indexOf(max)].namn;
       kolla(!d.svar[rätt].text.includes(vinnande), `${id}: rätt svar får inte vara det som majoriteten röstade på`);
       kolla(/barnkonventionen|brottsbalken/.test(d.regel), `${id}: regeln anger en riktig källa`);
+      kolla(Number.isInteger(d.beslut) && d.forslag[d.beslut] && d.forslag[d.beslut].namn !== vinnande,
+            `${id}: beslut pekar på förslaget som blir beslutet, inte majoritetens`);
       kolla(d.svar.filter(s => !s.ratt).some(s => s.text.includes(vinnande) || /flest röstade/.test(s.text)),
             `${id}: ett felkort är majoritetens svar`);
     }
